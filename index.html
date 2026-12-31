@@ -18,11 +18,12 @@
 
 .roc-grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1fr);gap:28px;padding:20px;align-items:start}.roc-visual{max-width:510px;width:100%;margin:auto;min-width:0}.roc-visual svg{display:block;width:100%;height:auto;margin-top:8px}.roc-visual h3{text-align:center}.roc-info{min-width:0;display:flex;flex-direction:column;gap:16px}.roc-info p{color:var(--muted);font-size:14px;line-height:1.55}.roc-rates{display:grid;grid-template-columns:1fr 1fr;gap:10px}.roc-rate{background:var(--pale);padding:12px;border-radius:7px}.roc-rate:nth-child(2){background:#fff1eb}.roc-rate strong{display:block;font-size:28px;color:var(--deep);font-variant-numeric:tabular-nums;line-height:1.3}.roc-rate:nth-child(2) strong{color:#a33d2c}.roc-rate p{font-size:13px}.roc-auc{background:var(--lightblue);padding:15px;border-radius:8px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}.roc-auc strong{display:block;font-size:38px;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.1}.roc-auc h3{font-size:15px}.roc-auc p{margin-top:4px}.roc-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin-top:6px}.roc-explain{border-top:1px solid var(--line);padding:14px 20px;background:#f3f7f4;font-size:14px;line-height:1.5;color:var(--muted)}.roc-explain strong{color:var(--deep)}.roc-details{border-top:1px solid var(--line);padding:13px 20px}.roc-details summary{cursor:pointer;font-weight:650;color:var(--deep)}.roc-table-wrap{overflow-x:auto;margin-top:10px}.roc-table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;min-width:440px}.roc-table th,.roc-table td{padding:8px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.roc-table th{background:var(--pale)}.roc-table tr.active{background:var(--lightblue);font-weight:700}.roc-table th:first-child,.roc-table td:first-child{text-align:left}.roc-details .question{margin-top:8px}
 @media(max-width:750px){.roc-grid{grid-template-columns:1fr;gap:18px;padding:16px}.roc-info{gap:12px}.roc-visual{max-width:420px}.roc-details,.roc-explain{padding:13px 16px}}@media(max-width:400px){.roc-auc{gap:10px}.roc-auc strong{font-size:30px}.roc-rate{padding:9px}.roc-rate strong{font-size:23px}}
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.language-control{display:flex;flex-direction:column;gap:5px;align-items:flex-start;font-size:14px;color:var(--muted);font-weight:650;flex-shrink:0}.language-control select{font:inherit;background:white;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 30px 8px 11px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27m6 9 6 6 6-6%27 fill=%27none%27 stroke=%27%23185a34%27 stroke-width=%272%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}.language-control select:focus-visible{outline:3px solid #438ece;outline-offset:3px}@media(max-width:625px){.page-header{flex-wrap:wrap;gap:12px}.language-control{flex-direction:row;align-items:center;gap:8px}}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Classification Metrics</h1><p>Explore precision, recall, AP and ROC-AUC through interactive remote sensing examples.</p></header>
+<header class="page-header"><div><h1>Classification Metrics</h1><p>Explore precision, recall, AP and ROC-AUC through interactive remote sensing examples.</p></div><div class="language-control"><label for="language">Language</label><select id="language"><option value="en" selected>English</option><option value="zh-CN" lang="zh-CN">简体中文</option></select></div></header>
 <section class="top" aria-label="Confusion matrix calculator">
   <article class="panel matrix-panel"><h2 class="panel-title">2 × 2 confusion matrix</h2><div class="panel-content">
     <table class="matrix"><thead><tr><th class="blank" rowspan="2" scope="col">Actual / reference</th><th colspan="2" scope="colgroup">Predicted class</th><th class="total" rowspan="2" scope="col">Total</th></tr><tr><th scope="col">Wetland<small>Positive (+)</small></th><th scope="col">Non-wetland<small>Negative (−)</small></th></tr></thead><tbody>
@@ -48,8 +49,8 @@
 </section>
 <section class="panel section" aria-label="Three sets of definitions side by side">
   <table class="compare"><thead><tr><th scope="col">Machine learning metric</th><th scope="col">Remote sensing terminology</th><th scope="col">Error relationship &amp; definition</th></tr></thead><tbody>
-    <tr><td>Precision<small>TP / (TP + FP)</small></td><td>User's accuracy (UA)<small>用户精度 · first column</small></td><td>1 − commission error (错分)<small>Current commission error: <strong id="comm">25%</strong></small></td></tr>
-    <tr><td>Recall (sensitivity)<small>TP / (TP + FN)</small></td><td>Producer's accuracy (PA)<small>生产者精度 · first row</small></td><td>1 − omission error (漏分)<small>Current omission error: <strong id="omi">40%</strong></small></td></tr>
+    <tr><td>Precision<small>TP / (TP + FP)</small></td><td>User's accuracy (UA)<small>First column</small></td><td>1 − commission error<small>Current commission error: <strong id="comm">25%</strong></small></td></tr>
+    <tr><td>Recall (sensitivity)<small>TP / (TP + FN)</small></td><td>Producer's accuracy (PA)<small>First row</small></td><td>1 − omission error<small>Current omission error: <strong id="omi">40%</strong></small></td></tr>
     <tr><td>Average precision (AP)<small>Σ Pₖ × ΔRₖ</small></td><td>Recall-weighted user's accuracy<small>No traditional single-threshold equivalent</small></td><td>Precision averaged across thresholds, weighted by increases in recall.<small>Requires ranked scores; cannot be inferred from one confusion matrix.</small></td></tr>
   </tbody></table>
 </section>
@@ -130,9 +131,27 @@
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+let language="en";
+const tr=(en,zh)=>language==="zh-CN"?zh:en;
+const zhTranslations={"Classification Metrics":"分类评价指标","Explore precision, recall, AP and ROC-AUC through interactive remote sensing examples.":"通过交互式遥感实例，理解精确率、召回率、平均精确率（AP）和 ROC-AUC。","Language":"语言","Confusion matrix calculator":"混淆矩阵计算器","2 × 2 confusion matrix":"2 × 2 混淆矩阵","Actual / reference":"实际类别 / 参考类别","Predicted class":"预测类别","Total":"合计","Wetland":"湿地","Positive (+)":"正类（+）","Non-wetland":"非湿地","Negative (−)":"负类（−）","True positive pixels":"真正例像元数","False negative pixels":"假负例像元数","False positive pixels":"假正例像元数","True negative pixels":"真负例像元数","· True positive":"· 真正例","· False negative":"· 假负例","· False positive":"· 假正例","· True negative":"· 真负例","Edit any cell to recalculate the metrics.":"修改任意单元格，即可重新计算指标。","Reset example":"重置示例","Precision / User's accuracy":"精确率 / 用户精度","Precision =":"精确率 =","Of predicted wetlands, how many are reference wetlands?":"预测为湿地的像元中，有多少确实是参考湿地？","Recall / Producer's accuracy":"召回率 / 生产者精度","Recall =":"召回率 =","Of reference wetlands, how many did we find?":"参考湿地中，有多少被正确识别？","Reference and predicted wetland overlap":"参考湿地与预测湿地的重叠关系","Reference vs. predicted wetlands":"参考湿地与预测湿地","Reference wetlands and predicted wetlands":"参考湿地与预测湿地","TN · True negatives":"TN · 真负例","Missed":"漏分","Correct":"正确识别","False positives":"错分","Reference wetlands":"参考湿地","pixels":"个像元","Predicted wetlands":"预测湿地","Outside both circles":"两个圆之外","correctly identified non-wetland pixels":"个正确识别的非湿地像元","The diagram updates with the confusion matrix above. Circle areas are schematic, not proportional to the pixel counts.":"此图随上方混淆矩阵实时更新。圆的面积仅为示意，不代表像元数量比例。","Three sets of definitions side by side":"三组术语对照","Machine learning metric":"机器学习指标","Remote sensing terminology":"遥感术语","Error relationship & definition":"误差关系与定义","Precision":"精确率","User's accuracy (UA)":"用户精度（UA）","First column":"第一列","1 − commission error":"1 − 错分误差","Current commission error:":"当前错分误差：","Recall (sensitivity)":"召回率（灵敏度）","Producer's accuracy (PA)":"生产者精度（PA）","First row":"第一行","1 − omission error":"1 − 漏分误差","Current omission error:":"当前漏分误差：","Average precision (AP)":"平均精确率（AP）","Recall-weighted user's accuracy":"按召回率增量加权的用户精度","No traditional single-threshold equivalent":"没有传统的单阈值对应指标","Precision averaged across thresholds, weighted by increases in recall.":"以召回率的增量为权重，对不同阈值下的精确率进行加权平均。","Requires ranked scores; cannot be inferred from one confusion matrix.":"需要排序后的预测分数，无法仅凭一个混淆矩阵计算。","AP example: ranked predictions and precision–recall":"AP 示例：预测分数排序与精确率–召回率","10 ranked pixels":"10 个排序后的像元","Highest to lowest predicted wetland probability. Click a tile to change its reference class.":"按预测为湿地的概率从高到低排列。点击任意像元可更改其参考类别。","W = wetland":"W = 湿地","N = non-wetland":"N = 非湿地","Dimmed = below threshold":"灰显 = 低于阈值","Decision threshold (score ≥ t)":"分类阈值（分数 ≥ t）","Current precision":"当前精确率","Current recall":"当前召回率","Precision–recall curve":"精确率–召回率曲线","Precision recall curve":"精确率–召回率曲线","Blue dot: current threshold · dashed line: prevalence":"蓝点：当前阈值；虚线：正类占比","Average precision":"平均精确率","Independent of the chosen decision threshold.":"不受所选分类阈值影响。","Random-ranking reference baseline:":"随机排序参考基线：","AP calculation":"AP 计算","Reset ranking":"重置排序","ROC example: receiver operating characteristic":"ROC 示例：受试者工作特征曲线","ROC curve":"ROC 曲线","Current threshold":"当前阈值","Dashed diagonal: random ranking":"对角虚线：随机排序","Top-left = ideal: all wetlands detected, no false alarms. Shading = area under the curve (AUC).":"左上角为理想状态：识别所有湿地，无错报。阴影表示曲线下面积（AUC）。","ROC plots the true positive rate (TPR) against the false positive rate (FPR) as the decision threshold changes. It uses the same 10 ranked pixels as the AP example above.":"ROC 曲线展示分类阈值变化时，真正率（TPR）与假正率（FPR）的关系。此处沿用上方 AP 示例中的 10 个排序像元。","TPR = Recall":"TPR = 召回率","AUC interpretation:":"AUC 的含义：","1.0 = perfect ranking; 0.5 = chance-level discrimination; below 0.5 = worse-than-chance ranking. AUC summarizes the entire curve and does not change when you move the threshold.":"1.0 表示完美排序；0.5 表示随机水平；低于 0.5 表示排序劣于随机水平。AUC 概括整条曲线，不随阈值滑动而改变。","FPR is not commission error:":"FPR 不等于错分误差：","FPR divides false positives by all reference non-wetlands; commission error divides false positives by all predicted wetlands.":"FPR 的分母是所有参考非湿地像元；错分误差的分母是所有预测湿地像元。二者的分子都是假正例。","See how the ROC curve is calculated threshold by threshold":"查看各个阈值下的 ROC 计算过程","Threshold":"阈值","The highlighted row corresponds to the current threshold. Each point adds one ranked pixel to the predicted wetland class.":"高亮行对应当前阈值。每增加一个曲线点，就有一个排序像元被纳入预测湿地类别。","ROC-AUC vs. AP:":"ROC-AUC 与 AP：","ROC-AUC measures how well the scores separate wetlands from non-wetlands. AP measures the precision achieved as recall increases. High ROC-AUC can coexist with low AP when wetlands are rare; the panel below shows why.":"ROC-AUC 衡量预测分数区分湿地与非湿地的能力。AP 衡量召回率增加过程中达到的精确率。湿地稀少时，高 ROC-AUC 与低 AP 可以同时出现。下方示例解释其原因。","Why AP matters when wetlands are rare":"为什么湿地稀少时 AP 尤为重要","Change wetland prevalence":"调整湿地占比","A hypothetical watershed contains 10,000 pixels. The classifier always detects 90% of reference wetlands and falsely flags 10% of non-wetlands.":"假设某流域有 10,000 个像元。分类器始终识别 90% 的参考湿地，并将 10% 的非湿地误判为湿地。","Percentage of reference wetland pixels":"参考湿地像元所占百分比","Rare: 1%":"稀少：1%","Rare: 3%":"稀少：3%","Balanced: 50%":"均衡：50%","Reference pixels":"参考像元","wetlands":"个湿地像元","non-wetlands":"个非湿地像元","true positives":"个真正例","false positives":"个假正例","Recall (TPR)":"召回率（TPR）","False positive rate":"假正率","overall accuracy is possible by predicting every pixel as non-wetland — while detecting none of the wetlands.":"的总体精度可通过将全部像元预测为非湿地获得，但实际上未检测到任何湿地。","Same classifier, different class balance":"相同分类器，不同类别比例","Assume the model outputs only two score levels (high and low). This gives a simple, fully specified ranking from which both ROC-AUC and AP can be calculated.":"假设模型仅输出高、低两个分数等级。这样便得到一个简单且完全确定的排序，可同时计算 ROC-AUC 与 AP。","Unchanged as prevalence varies":"不随湿地占比变化","Changes with prevalence":"随湿地占比变化","Metric":"指标","Current prevalence":"当前湿地占比","Balanced (50%)":"均衡（50%）","Recall":"召回率","False-positive rate":"假正率","AP reference baseline":"AP 参考基线","AP lift":"AP 相对基线倍数","Calculation for the two-score example":"两级分数示例的计算","Takeaway:":"核心结论：","ROC-AUC describes discrimination, but does not directly reflect the number of false alarms among predicted wetlands. AP emphasizes precision across recall levels and reveals the effect of rarity. Report both, and compare AP with its prevalence baseline. AP lift is useful context, not a complete correction for prevalence.":"ROC-AUC 反映类别区分能力，但不直接体现预测湿地中误报的程度。AP 强调不同召回率下的精确率，并揭示正类稀少的影响。建议同时报告二者，并将 AP 与正类占比基线比较。AP 相对基线倍数有助于解释结果，但不能完全消除类别占比的影响。","Interpretation:":"指标解读：","Precision measures correctness; recall measures completeness. AP rewards placing reference wetland pixels high in the ranking. All examples are illustrative rather than observed study results. Reference labels are not necessarily independent ground truth.":"精确率衡量预测的正确性；召回率衡量识别的完整性。AP 鼓励将参考湿地像元排在高分位置。所有示例仅用于说明，并非实际研究观测结果。参考标签不一定是独立的地面真实值。"};
+const staticText=[];
+const walker=document.createTreeWalker(document.querySelector("main"),NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){
+ const node=walker.currentNode,key=node.nodeValue.trim();
+ if(Object.hasOwn(zhTranslations,key)){const en=node.nodeValue;staticText.push({node,en,zh:en.replace(key,zhTranslations[key])});}
+}
+const staticAttributes=Array.from(document.querySelectorAll("[aria-label]")).filter(el=>Object.hasOwn(zhTranslations,el.getAttribute("aria-label"))).map(el=>({el,en:el.getAttribute("aria-label")}));
+function setLanguage(next){
+ language=next==="zh-CN"?"zh-CN":"en";document.documentElement.lang=language;$("language").value=language;
+ document.title=tr("Classification Metrics","分类评价指标");
+ staticText.forEach(({node,en,zh})=>node.nodeValue=tr(en,zh));
+ staticAttributes.forEach(({el,en})=>el.setAttribute("aria-label",tr(en,zhTranslations[en])));
+ matrix();update();updateImbalance();
+}
+
 const scores=[.98,.92,.85,.78,.65,.50,.42,.30,.20,.10],original=[1,1,0,1,0,0,1,0,0,0];let labels=[...original];
 const ratio=(n,d)=>d?n/d:null;
-const percent=x=>x===null?"Undefined":(x*100).toLocaleString("en-US",{maximumFractionDigits:1})+"%";
+const percent=x=>x===null?tr("Undefined","未定义"):(x*100).toLocaleString("en-US",{maximumFractionDigits:1})+"%";
 const fmt=n=>n.toLocaleString("en-US");
 function count(id){const v=Number($(id).value);return Number.isFinite(v)?Math.min(10000000,Math.max(0,Math.floor(v))):0}
 function matrix(){
@@ -146,7 +165,7 @@ function matrix(){
   const el=$(id);el.textContent=fmt(n);el.setAttribute("font-size",fmt(n).length>6?"13":fmt(n).length>4?"17":"22");
  }
  $("vennActual").textContent=fmt(tp+fn);$("vennPredicted").textContent=fmt(tp+fp);$("vennTN").textContent=fmt(tn);
- $("vennDescription").textContent=fmt(fn)+" missed wetlands, "+fmt(tp)+" correctly predicted wetlands, and "+fmt(fp)+" false positives. "+fmt(tn)+" true negatives outside both circles. Circle areas are not proportional to pixel counts.";
+ $("vennDescription").textContent=tr(fmt(fn)+" missed wetlands, "+fmt(tp)+" correctly predicted wetlands, and "+fmt(fp)+" false positives. "+fmt(tn)+" true negatives outside both circles. Circle areas are not proportional to pixel counts.",fmt(fn)+" 个漏分湿地，"+fmt(tp)+" 个正确识别的湿地，"+fmt(fp)+" 个假正例。两个圆之外有 "+fmt(tn)+" 个真负例。圆的面积不代表像元数量比例。");
 
 }
 ["tp","fn","fp","tn"].forEach(id=>{$(id).addEventListener("input",matrix);$(id).addEventListener("change", ()=>{$(id).value=count(id);matrix()})});
@@ -164,8 +183,8 @@ function draw(result,p,r){
  if(result.ap!==null){let line='M '+x(0)+' '+y(1);let area='M '+x(0)+' '+y(0)+' L '+x(0)+' '+y(1);for(let i=1;i<result.points.length;i++){const a=result.points[i-1],b=result.points[i];line+=' V '+y(b.p)+' H '+x(b.r);area+=' V '+y(b.p)+' H '+x(b.r)}area+=' V '+bottom+' Z';s+='<path d="'+area+'" fill="#dcebf9"/><path d="'+line+'" stroke="#2769b5" stroke-width="2" fill="none"/>';for(const a of result.points.slice(1))s+='<circle cx="'+x(a.r)+'" cy="'+y(a.p)+'" r="3" fill="#2769b5"/>'}
  s+='<path d="M '+left+' '+y(base)+' H '+right+'" stroke="#6d8776" stroke-dasharray="5 4" stroke-width="1.5"/>';
  if(p!==null&&r!==null)s+='<circle cx="'+x(r)+'" cy="'+y(p)+'" r="6" stroke="#fff" stroke-width="2" fill="#10365c"/>';
- s+='<text x="176" y="240" font-size="13" text-anchor="middle" fill="#14251e">Recall</text><text x="12" y="110" transform="rotate(-90 12 110)" font-size="13" text-anchor="middle" fill="#14251e">Precision</text>';
- $("prChart").innerHTML=s;$("prChart").setAttribute("aria-label","Precision recall curve; AP "+(result.ap===null?"undefined":result.ap.toFixed(4))+", current precision "+percent(p)+", recall "+percent(r));
+ s+='<text x="176" y="240" font-size="13" text-anchor="middle" fill="#14251e">'+tr("Recall","召回率")+'</text><text x="12" y="110" transform="rotate(-90 12 110)" font-size="13" text-anchor="middle" fill="#14251e">'+tr("Precision","精确率")+'</text>';
+ $("prChart").innerHTML=s;$("prChart").setAttribute("aria-label",tr("Precision recall curve; AP ","精确率–召回率曲线；AP ")+(result.ap===null?tr("undefined","未定义"):result.ap.toFixed(4))+tr(", current precision ","，当前精确率 ")+percent(p)+tr(", recall ","，召回率 ")+percent(r));
 }
 
 function computeROC(arr){
@@ -185,27 +204,27 @@ function drawROC(result,selected){
   svg+='<path d="M '+left+' '+bottom+' L '+right+' '+top+'" stroke="#72867a" stroke-width="1.5" stroke-dasharray="5 4"/><path d="'+path+'" stroke="#258357" stroke-width="2.5" fill="none"/>';
   for(const point of result.points)svg+='<circle cx="'+x(point.fpr)+'" cy="'+y(point.tpr)+'" r="3" fill="#258357"/>';
   const point=result.points[selected];svg+='<circle cx="'+x(point.fpr)+'" cy="'+y(point.tpr)+'" r="6.5" stroke="#fff" stroke-width="2" fill="#10365c"/>';
- }else{svg+='<text x="200" y="155" font-size="13" text-anchor="middle" fill="#52645d">ROC requires both reference classes</text>'}
- svg+='<text x="200" y="340" font-size="13" text-anchor="middle" fill="#14251e">False positive rate (FPR)</text><text x="13" y="159" transform="rotate(-90 13 159)" font-size="13" text-anchor="middle" fill="#14251e">True positive rate (TPR)</text>';
- $("rocChart").innerHTML=svg;const point=result.points[selected];$("rocChart").setAttribute("aria-label","ROC curve; AUC "+(result.auc===null?"undefined":result.auc.toFixed(4))+", current TPR "+percent(point.tpr)+", FPR "+percent(point.fpr));
+ }else{svg+='<text x="200" y="155" font-size="13" text-anchor="middle" fill="#52645d">'+tr("ROC requires both reference classes","ROC 需要同时存在两种参考类别")+'</text>'}
+ svg+='<text x="200" y="340" font-size="13" text-anchor="middle" fill="#14251e">'+tr("False positive rate (FPR)","假正率（FPR）")+'</text><text x="13" y="159" transform="rotate(-90 13 159)" font-size="13" text-anchor="middle" fill="#14251e">'+tr("True positive rate (TPR)","真正率（TPR）")+'</text>';
+ $("rocChart").innerHTML=svg;const point=result.points[selected];$("rocChart").setAttribute("aria-label",tr("ROC curve; AUC ","ROC 曲线；AUC ")+(result.auc===null?tr("undefined","未定义"):result.auc.toFixed(4))+tr(", current TPR ","，当前 TPR ")+percent(point.tpr)+tr(", FPR ","，FPR ")+percent(point.fpr));
 }
 function updateROC(t,selected){
  const result=computeROC(labels),point=result.points[selected];$("rocThreshold").value=t;$("rocT").textContent=t.toFixed(2);
  $("rocTPR").textContent=percent(point.tpr);$("rocFPR").textContent=percent(point.fpr);
- $("rocTPRCalc").textContent=point.tp+" / "+(point.tp+point.fn)+" reference wetlands detected";
- $("rocFPRCalc").textContent=point.fp+" / "+(point.fp+point.tn)+" reference non-wetlands falsely flagged";
- $("rocAUC").textContent=result.auc===null?"N/A":result.auc.toFixed(4);
- $("rocPair").textContent=result.auc===null?"No wetland–non-wetland pairs":result.correct+" of "+result.pairs+" wetland–non-wetland pairs correctly ranked";
- $("rocMeaning").textContent=result.auc===null?"ROC-AUC requires both reference classes.":percent(result.auc)+" probability that a randomly selected wetland has a higher score than a randomly selected non-wetland (these scores have no ties).";
+ $("rocTPRCalc").textContent=point.tp+" / "+(point.tp+point.fn)+tr(" reference wetlands detected"," 个参考湿地被识别");
+ $("rocFPRCalc").textContent=point.fp+" / "+(point.fp+point.tn)+tr(" reference non-wetlands falsely flagged"," 个参考非湿地被误判为湿地");
+ $("rocAUC").textContent=result.auc===null?tr("N/A","未定义"):result.auc.toFixed(4);
+ $("rocPair").textContent=result.auc===null?tr("No wetland–non-wetland pairs","不存在湿地–非湿地配对"):tr(result.correct+" of "+result.pairs+" wetland–non-wetland pairs correctly ranked","正确排序 "+result.correct+" / "+result.pairs+" 个湿地–非湿地配对");
+ $("rocMeaning").textContent=result.auc===null?tr("ROC-AUC requires both reference classes.","ROC-AUC 需要同时存在两种参考类别。"):tr(percent(result.auc)+" probability that a randomly selected wetland has a higher score than a randomly selected non-wetland (these scores have no ties).","随机抽取一个湿地和一个非湿地，湿地分数更高的概率为 "+percent(result.auc)+"（本例无相同分数）。");
  $("rocRows").innerHTML=result.points.map((p,i)=>'<tr'+(i===selected?' class="active" aria-current="true"':'')+'><td>'+p.threshold.toFixed(2)+'</td><td>'+p.tp+'</td><td>'+p.fp+'</td><td>'+p.fn+'</td><td>'+p.tn+'</td><td>'+percent(p.tpr)+'</td><td>'+percent(p.fpr)+'</td></tr>').join("");
  drawROC(result,selected);
 }
 function update(){
  const t=Number($("threshold").value),res=computeAP(labels);let selected=0,tp=0;
- Array.from($("rank").children).forEach((b,i)=>{const wet=labels[i]===1,on=scores[i]+1e-10>=t;b.classList.toggle("non",!wet);b.classList.toggle("selected",on);b.querySelector("b").textContent=wet?"W":"N";b.setAttribute("aria-label","Rank "+(i+1)+", score "+scores[i].toFixed(2)+", "+(wet?"wetland":"non-wetland")+", "+(on?"predicted wetland":"predicted non-wetland")+". Click to change reference class.");if(on){selected++;tp+=labels[i]}});
+ Array.from($("rank").children).forEach((b,i)=>{const wet=labels[i]===1,on=scores[i]+1e-10>=t;b.classList.toggle("non",!wet);b.classList.toggle("selected",on);b.querySelector("b").textContent=wet?"W":"N";b.setAttribute("aria-label",tr("Rank "+(i+1)+", score "+scores[i].toFixed(2)+", "+(wet?"wetland":"non-wetland")+", "+(on?"predicted wetland":"predicted non-wetland")+". Click to change reference class.","第 "+(i+1)+" 名，分数 "+scores[i].toFixed(2)+"，参考："+(wet?"湿地":"非湿地")+"，预测："+(on?"湿地":"非湿地")+"。点击更改参考类别。"));if(on){selected++;tp+=labels[i]}});
  const p=ratio(tp,selected),r=ratio(tp,res.positives);
- $("tvalue").textContent=t.toFixed(2);$("rp").textContent=percent(p);$("rr").textContent=percent(r);$("apvalue").textContent=res.ap===null?"N/A":res.ap.toFixed(4);$("base").textContent=(res.positives/labels.length).toFixed(2);
- $("apcalc").textContent=res.ap===null?"AP is undefined when no reference wetlands are present.": "( "+res.values.map(v=>v.toFixed(4)).join(" + ")+" ) / "+res.positives+" = "+res.ap.toFixed(4);
+ $("tvalue").textContent=t.toFixed(2);$("rp").textContent=percent(p);$("rr").textContent=percent(r);$("apvalue").textContent=res.ap===null?tr("N/A","未定义"):res.ap.toFixed(4);$("base").textContent=(res.positives/labels.length).toFixed(2);
+ $("apcalc").textContent=res.ap===null?tr("AP is undefined when no reference wetlands are present.","没有参考湿地时，AP 未定义。"): "( "+res.values.map(v=>v.toFixed(4)).join(" + ")+" ) / "+res.positives+" = "+res.ap.toFixed(4);
  draw(res,p,r);updateROC(t,selected);
 }
 $("threshold").addEventListener("input",update);$("rocThreshold").addEventListener("input",()=>{$("threshold").value=$("rocThreshold").value;update()});$("resetRank").addEventListener("click",()=>{labels=[...original];$("threshold").value=.5;update()});ranks();matrix();update();
@@ -218,14 +237,16 @@ function imbalanceMetrics(prevalence){
 }
 function updateImbalance(){
  const prevalence=Number($("prevalence").value)/100,m=imbalanceMetrics(prevalence);
- const strings={prevalenceValue:(m.base*100).toFixed(1)+"%",refTotal:fmt(m.total)+" total",nWet:fmt(m.wet),nNon:fmt(m.non),predTotal:fmt(m.tp+m.fp)+" total",imbTP:fmt(m.tp),imbFP:fmt(m.fp),imbPrecision:percent(m.p),allNegAccuracy:percent(1-m.base),imbAUC:m.auc.toFixed(3),imbAP:m.ap.toFixed(3),imbTablePrecision:percent(m.p),imbTableAP:m.ap.toFixed(3),imbBase:m.base.toFixed(3),imbLift:m.lift.toFixed(2)+"×",imbCalc:"AP = "+m.r.toFixed(2)+" × "+m.p.toFixed(4)+" + "+(1-m.r).toFixed(2)+" × "+m.base.toFixed(4)+" = "+m.ap.toFixed(4)};
+ const strings={prevalenceValue:(m.base*100).toFixed(1)+"%",refTotal:tr(fmt(m.total)+" total","共 "+fmt(m.total)+" 个"),nWet:fmt(m.wet),nNon:fmt(m.non),predTotal:tr(fmt(m.tp+m.fp)+" total","共 "+fmt(m.tp+m.fp)+" 个"),imbTP:fmt(m.tp),imbFP:fmt(m.fp),imbPrecision:percent(m.p),allNegAccuracy:percent(1-m.base),imbAUC:m.auc.toFixed(3),imbAP:m.ap.toFixed(3),imbTablePrecision:percent(m.p),imbTableAP:m.ap.toFixed(3),imbBase:m.base.toFixed(3),imbLift:m.lift.toFixed(2)+"×",imbCalc:"AP = "+m.r.toFixed(2)+" × "+m.p.toFixed(4)+" + "+(1-m.r).toFixed(2)+" × "+m.base.toFixed(4)+" = "+m.ap.toFixed(4)};
  for(const [id,value] of Object.entries(strings))$(id).textContent=value;
  $("refWet").style.width=100*m.base+"%";$("refNon").style.width=100*(1-m.base)+"%";$("goodPred").style.width=100*m.p+"%";$("badPred").style.width=100*(1-m.p)+"%";
- $("refBar").setAttribute("aria-label",percent(m.base)+" reference wetlands, "+percent(1-m.base)+" non-wetlands");$("predictBar").setAttribute("aria-label",percent(m.p)+" true positives, "+percent(1-m.p)+" false positives");
+ $("refBar").setAttribute("aria-label",tr(percent(m.base)+" reference wetlands, "+percent(1-m.base)+" non-wetlands",percent(m.base)+" 参考湿地，"+percent(1-m.base)+" 非湿地"));$("predictBar").setAttribute("aria-label",tr(percent(m.p)+" true positives, "+percent(1-m.p)+" false positives",percent(m.p)+" 真正例，"+percent(1-m.p)+" 假正例"));
  document.querySelectorAll("[data-prev]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.prev)===Number($("prevalence").value)?"true":"false"));
 }
 $("prevalence").addEventListener("input",updateImbalance);
 document.querySelectorAll("[data-prev]").forEach(b=>b.addEventListener("click",()=>{$("prevalence").value=b.dataset.prev;updateImbalance()}));
 updateImbalance();
+$("language").addEventListener("change",()=>setLanguage($("language").value));
+setLanguage("en");
 </script>
 </body></html>
