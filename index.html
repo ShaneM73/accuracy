@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wetland Classification Metrics</title>
+<meta name="description" content="Explore precision, recall, average precision, and remote sensing accuracy with interactive examples.">
+<style>
+:root{color-scheme:light;--green:#185a34;--deep:#103d29;--blue:#1e609e;--navy:#10365c;--ink:#14251e;--muted:#52645d;--line:#b9c9bf;--pale:#edf5ee;--lightblue:#edf4fb;--red:#af442d;--white:#fff;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f8faf9;color:var(--ink);font-size:16px;line-height:1.45}main{max-width:1460px;padding:24px 28px 40px;margin:auto}header{border-bottom:3px solid var(--green);padding-bottom:16px;margin-bottom:24px}h1,h2,h3,p{margin:0}h1{color:var(--deep);font-size:clamp(26px,3.5vw,46px);letter-spacing:-.04em;line-height:1.1;font-weight:760}header p{margin-top:8px;color:var(--muted);font-size:17px}h2{font-size:20px;font-weight:700}h3{font-size:17px;font-weight:700}.top{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:16px;align-items:stretch}.panel{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}.panel-title{background:var(--green);color:white;padding:12px 16px;line-height:1.25}.metric .panel-title{background:var(--blue)}.panel-content{padding:16px}.matrix{border-collapse:collapse;width:100%;font-size:14px}.matrix th,.matrix td{border:1px solid var(--line);padding:9px;text-align:center;vertical-align:middle}.matrix th{background:var(--pale);font-weight:650}.matrix th small{display:block;font-size:12px;font-weight:450}.matrix .blank{border:none;background:white}.matrix td.good{background:#edf7ef}.matrix td.bad{background:#fff3ed}.matrix td span{display:block;font-size:12px;color:var(--muted);margin-top:3px}.matrix .total{background:#f4f7f5;font-weight:700}.matrix input{width:100%;min-width:52px;max-width:100px;padding:7px 4px;text-align:center;border:1px solid #b4c5bc;border-radius:6px;font:600 19px system-ui;color:var(--ink);background:white;font-variant-numeric:tabular-nums}.matrix .label{display:inline-block;font-weight:700;margin-right:3px}.matrix-foot{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:13px;color:var(--muted);font-size:13px}button{border:1px solid var(--line);border-radius:6px;background:white;color:var(--deep);font:600 14px system-ui;padding:7px 12px;cursor:pointer}button:hover{background:var(--pale)}button:focus-visible,input:focus-visible{outline:3px solid #438ece;outline-offset:3px}.metric{display:flex;flex-direction:column;border-color:#a9bfd4}.metric .panel-content{flex:1;display:flex;flex-direction:column;text-align:center;justify-content:center;gap:13px}.metric-value{font-weight:760;font-variant-numeric:tabular-nums;letter-spacing:-.06em;line-height:1;color:var(--navy);font-size:clamp(40px,5.6vw,76px)}.formula{background:var(--lightblue);padding:14px 8px;border-radius:8px;font-size:15px;line-height:1.7;font-variant-numeric:tabular-nums}.frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.2;margin:0 4px}.frac span:first-child{border-bottom:1px solid currentColor;padding:0 4px 3px}.frac span:last-child{padding:3px 4px 0}.question{color:var(--muted);font-size:14px}.section{margin-top:22px}.compare{width:100%;border-collapse:collapse;font-size:15px}.compare th,.compare td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}.compare th{background:var(--green);color:white;font-weight:700}.compare td:first-child{font-weight:700}.compare tr:last-child td{border-bottom:0}.compare th:nth-child(1){width:24%}.compare th:nth-child(2){width:27%}.compare td small{display:block;color:var(--muted);font-size:13px;margin-top:3px}.ap-grid{display:grid;grid-template-columns:1.55fr 1fr .65fr;gap:18px;align-items:stretch;padding:18px}.rank{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:13px}.tile{padding:8px 2px;min-width:0;display:grid;gap:2px;border-radius:6px;line-height:1.2;text-align:center;font-size:12px;position:relative;border:1px solid #b2c9b3;color:#1c4d29;background:#e4f4e6;transition:opacity .12s}.tile.non{color:#204d76;border-color:#adcae3;background:#eaf3fc}.tile .rank-no{font-size:15px;font-weight:750}.tile b{font-size:14px}.tile small{font-size:12px}.tile:not(.selected){opacity:.45}.tile.selected{box-shadow:inset 0 -3px currentColor}.rank-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin:11px 0 18px}.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}.swatch.w{background:#bfdfc3}.swatch.n{background:#c4dff5}.slider-box{border-top:1px solid var(--line);padding-top:15px}.slider-label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650}.threshold{font-variant-numeric:tabular-nums;color:var(--blue);background:var(--lightblue);padding:3px 10px;border-radius:4px}input[type=range]{width:100%;accent-color:var(--blue);margin:15px 0 5px}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.current{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px;font-size:14px}.current div{background:#f3f7f4;padding:10px;border-radius:6px}.current strong{display:block;font-size:20px;color:var(--deep);font-variant-numeric:tabular-nums}.chart{min-width:0;border-left:1px solid #d6e0da;padding-left:15px;display:flex;flex-direction:column;justify-content:center}.chart h3{text-align:center}.chart svg{width:100%;height:auto;display:block;overflow:visible;margin-top:6px}.ap-stat{border:1px solid #afc6dc;border-radius:8px;background:var(--lightblue);overflow:hidden;align-self:start;margin-top:22px}.ap-stat h3{background:var(--blue);color:white;padding:10px;text-align:center}.ap-stat-inner{padding:18px 12px;text-align:center}.ap-stat .metric-value{font-size:clamp(30px,4vw,51px)}.ap-stat p{color:var(--muted);margin-top:12px;font-size:13px}.ap-calc{padding:14px 18px 16px;border-top:1px solid var(--line);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-variant-numeric:tabular-nums}.ap-calc p{color:var(--muted);font-size:14px}.note{font-size:14px;color:var(--muted);margin-top:16px}.note strong{color:var(--deep)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.chart-key{font-size:12px;color:var(--muted);text-align:center;margin:4px 0}
+@media(max-width:1050px){.top{grid-template-columns:1fr 1fr}.matrix-panel{grid-column:1/-1}.ap-grid{grid-template-columns:1.4fr 1fr}.ap-stat{grid-column:1/-1;display:flex;align-items:stretch;margin-top:0}.ap-stat h3{display:flex;align-items:center}.ap-stat-inner{flex:1;display:flex;align-items:center;gap:12px;justify-content:center;padding:10px}.ap-stat p{margin:0;text-align:left}.rank{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:625px){main{padding:14px 12px 26px}header{margin-bottom:16px}h2{font-size:17px}.top{gap:10px}.panel-content{padding:10px}.panel-title{padding:10px}.matrix th,.matrix td{padding:7px 3px;font-size:12px}.matrix input{font-size:17px;min-width:0;width:100%;max-width:58px}.matrix th small,.matrix td span{font-size:11px}.matrix-foot{align-items:flex-start;flex-wrap:wrap}.metric .panel-content{gap:9px}.metric-value{font-size:39px}.formula{font-size:12px;padding:8px 3px;line-height:1.5}.question{font-size:12px}.compare th,.compare td{padding:10px 8px;font-size:12px}.compare td small{font-size:11px}.ap-grid{display:block;padding:13px}.chart{border-left:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:16px}.chart svg{max-height:260px}.ap-stat{margin-top:16px}.ap-stat-inner{flex-wrap:wrap}.ap-stat p{text-align:center}.ap-calc{padding:12px;font-size:13px}.tile{font-size:13px}.section{margin-top:16px}}
+
+.imbalance-main{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px}.imbalance-controls,.imbalance-comparison{min-width:0}.imbalance-comparison{border-left:1px solid var(--line);padding-left:24px}.imbalance-main h3{margin-bottom:6px}.imbalance-controls .slider-box{margin-top:17px;border:0;padding-top:0}.preset-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.preset-row button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}.bar-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:15px;margin:22px 0 7px}.bar-title span{font-size:13px;color:var(--muted)}.split-bar{height:23px;display:flex;overflow:hidden;border-radius:5px;background:#e4e8e6}.split-bar div{height:100%;transition:width .12s}.wet-part{background:#32976a}.non-part{background:#c6d2cd}.false-part{background:#c45f48}.bar-key{display:flex;flex-wrap:wrap;gap:7px 16px;align-items:center;font-size:13px;color:var(--muted);margin:8px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}.imb-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:21px}.imb-metrics>div{background:var(--pale);border-radius:7px;padding:10px 9px;display:flex;flex-direction:column;gap:5px;font-size:13px}.imb-metrics strong{color:var(--deep);font-size:25px;font-weight:740;font-variant-numeric:tabular-nums;line-height:1.1}.imb-metrics .highlight-precision{background:#fff1eb}.imb-metrics .highlight-precision strong{color:#a33d2c}.baseline-note{margin-top:15px;color:var(--muted);font-size:14px;line-height:1.45}.baseline-note strong{color:var(--deep)}.imb-score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 12px}.imb-score{background:var(--lightblue);border-radius:7px;padding:13px 12px;display:flex;flex-direction:column;color:var(--navy)}.imb-score span{font-size:14px;font-weight:650}.imb-score strong{font-size:clamp(26px,3vw,40px);font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.3}.imb-score small{font-size:12px;color:var(--muted)}.imb-score.ap-score{background:var(--pale);color:var(--deep)}.imb-table-wrap{border:1px solid var(--line);border-radius:7px;overflow:hidden}.imb-table th,.imb-table td{padding:8px 10px;font-size:13px}.imb-table th:first-child{width:42%}.imb-table td:not(:first-child){font-variant-numeric:tabular-nums}.imb-table th:nth-child(2){width:33%}.imb-table tr:nth-child(5){background:#edf5ee}.imb-formula{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.6}.imb-formula strong{color:var(--ink)}.imb-formula p{font-variant-numeric:tabular-nums}.imb-conclusion{border-top:1px solid var(--line);padding:14px 20px;background:#f3f7f4;font-size:14px;line-height:1.5;color:var(--muted)}.imb-conclusion strong{color:var(--deep)}
+@media(max-width:850px){.imbalance-main{grid-template-columns:1fr;gap:20px;padding:16px}.imbalance-comparison{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.imb-conclusion{padding:13px 16px}}@media(max-width:450px){.imbalance-main{padding:12px}.imb-metrics>div{padding:9px 6px;font-size:12px}.imb-metrics strong{font-size:22px}.imb-table th,.imb-table td{padding:8px 6px;font-size:12px}.imb-score small{font-size:12px}.slider-label{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Wetland classification metrics</h1><p>Explore how machine learning metrics relate to remote sensing accuracy.</p></header>
+<section class="top" aria-label="Confusion matrix calculator">
+  <article class="panel matrix-panel"><h2 class="panel-title">2 × 2 confusion matrix</h2><div class="panel-content">
+    <table class="matrix"><thead><tr><th class="blank" rowspan="2" scope="col">Actual / reference</th><th colspan="2" scope="colgroup">Predicted class</th><th class="total" rowspan="2" scope="col">Total</th></tr><tr><th scope="col">Wetland<small>Positive (+)</small></th><th scope="col">Non-wetland<small>Negative (−)</small></th></tr></thead><tbody>
+      <tr><th scope="row">Wetland<small>Positive (+)</small></th><td class="good"><input type="number" min="0" max="10000000" step="1" id="tp" value="60" aria-label="True positive pixels"><span><b>TP</b> · True positive</span></td><td class="bad"><input type="number" min="0" max="10000000" step="1" id="fn" value="40" aria-label="False negative pixels"><span><b>FN</b> · False negative</span></td><td class="total" id="actualP">100</td></tr>
+      <tr><th scope="row">Non-wetland<small>Negative (−)</small></th><td class="bad"><input type="number" min="0" max="10000000" step="1" id="fp" value="20" aria-label="False positive pixels"><span><b>FP</b> · False positive</span></td><td class="good"><input type="number" min="0" max="10000000" step="1" id="tn" value="180" aria-label="True negative pixels"><span><b>TN</b> · True negative</span></td><td class="total" id="actualN">200</td></tr>
+      <tr><th class="total" scope="row">Total</th><td class="total" id="predP">80</td><td class="total" id="predN">220</td><td class="total" id="total">300</td></tr>
+    </tbody></table><div class="matrix-foot"><span>Edit any cell to recalculate the metrics.</span><button id="resetMatrix" type="button">Reset example</button></div></div>
+  </article>
+  <article class="panel metric"><h2 class="panel-title">Precision / User's accuracy</h2><div class="panel-content" aria-live="polite"><div class="metric-value" id="prec">75%</div><div class="formula">Precision = <span class="frac"><span>TP</span><span>TP + FP</span></span><br><span id="pcalc">60 / (60 + 20) = 75%</span></div><p class="question">Of predicted wetlands, how many are reference wetlands?</p></div></article>
+  <article class="panel metric"><h2 class="panel-title">Recall / Producer's accuracy</h2><div class="panel-content" aria-live="polite"><div class="metric-value" id="rec">60%</div><div class="formula">Recall = <span class="frac"><span>TP</span><span>TP + FN</span></span><br><span id="rcalc">60 / (60 + 40) = 60%</span></div><p class="question">Of reference wetlands, how many did we find?</p></div></article>
+</section>
+<section class="panel section" aria-label="Three sets of definitions side by side">
+  <table class="compare"><thead><tr><th scope="col">Machine learning metric</th><th scope="col">Remote sensing terminology</th><th scope="col">Error relationship &amp; definition</th></tr></thead><tbody>
+    <tr><td>Precision<small>TP / (TP + FP)</small></td><td>User's accuracy (UA)<small>用户精度 · first column</small></td><td>1 − commission error (错分)<small>Current commission error: <strong id="comm">25%</strong></small></td></tr>
+    <tr><td>Recall (sensitivity)<small>TP / (TP + FN)</small></td><td>Producer's accuracy (PA)<small>生产者精度 · first row</small></td><td>1 − omission error (漏分)<small>Current omission error: <strong id="omi">40%</strong></small></td></tr>
+    <tr><td>Average precision (AP)<small>Σ Pₖ × ΔRₖ</small></td><td>Recall-weighted user's accuracy<small>No traditional single-threshold equivalent</small></td><td>Precision averaged across thresholds, weighted by increases in recall.<small>Requires ranked scores; cannot be inferred from one confusion matrix.</small></td></tr>
+  </tbody></table>
+</section>
+<section class="panel section"><h2 class="panel-title">AP example: ranked predictions and precision–recall</h2>
+  <div class="ap-grid">
+    <div><h3>10 ranked pixels</h3><p class="question">Highest to lowest predicted wetland probability. Click a tile to change its reference class.</p><div class="rank" id="rank"></div>
+      <div class="rank-legend"><span><i class="swatch w"></i>W = wetland</span><span><i class="swatch n"></i>N = non-wetland</span><span>Dimmed = below threshold</span></div>
+      <div class="slider-box"><label for="threshold" class="slider-label"><span>Decision threshold (score ≥ t)</span><output class="threshold" id="tvalue">0.50</output></label><input type="range" min="0" max="1" step=".01" value=".5" id="threshold"><div class="ticks"><span>0.00</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.00</span></div><div class="current" aria-live="polite"><div>Current precision<strong id="rp">50%</strong></div><div>Current recall<strong id="rr">75%</strong></div></div></div>
+    </div>
+    <div class="chart"><h3>Precision–recall curve</h3><svg id="prChart" role="img" aria-label="Precision recall curve" viewBox="0 0 320 245"></svg><p class="chart-key">Blue dot: current threshold · dashed line: prevalence</p></div>
+    <div class="ap-stat"><h3>Average precision</h3><div class="ap-stat-inner"><div class="metric-value" id="apvalue">0.8304</div><p>Independent of the chosen decision threshold.</p><p>Random-ranking reference baseline: <strong id="base">0.40</strong></p></div></div>
+  </div>
+  <div class="ap-calc"><div><strong>AP calculation</strong><p id="apcalc"> (1.0000 + 1.0000 + 0.7500 + 0.5714) / 4 = 0.8304</p></div><button id="resetRank" type="button">Reset ranking</button></div>
+</section>
+<section class="panel section" id="imbalance"><h2 class="panel-title">Why AP matters when wetlands are rare</h2>
+  <div class="imbalance-main">
+    <div class="imbalance-controls">
+      <h3>Change wetland prevalence</h3><p class="question">A hypothetical watershed contains 10,000 pixels. The classifier always detects 90% of reference wetlands and falsely flags 10% of non-wetlands.</p>
+      <div class="slider-box"><label for="prevalence" class="slider-label"><span>Percentage of reference wetland pixels</span><output id="prevalenceValue" class="threshold">1.0%</output></label>
+      <input type="range" id="prevalence" min=".1" max="50" step=".1" value="1"><div class="ticks"><span>0.1%</span><span>25%</span><span>50%</span></div></div>
+      <div class="preset-row"><button type="button" data-prev="1">Rare: 1%</button><button type="button" data-prev="3">Rare: 3%</button><button type="button" data-prev="50">Balanced: 50%</button></div>
+      <div class="bar-title"><strong>Reference pixels</strong><span id="refTotal">10,000 total</span></div>
+      <div class="split-bar" id="refBar" role="img" aria-label="1 percent wetland pixels"><div id="refWet" class="wet-part" style="width:1%"></div><div class="non-part" id="refNon" style="width:99%"></div></div>
+      <div class="bar-key"><span><i class="dot wet-part"></i><strong id="nWet">100</strong> wetlands</span><span><i class="dot non-part"></i><strong id="nNon">9,900</strong> non-wetlands</span></div>
+      <div class="bar-title"><strong>Predicted wetlands</strong><span id="predTotal">1,080 total</span></div>
+      <div class="split-bar" id="predictBar" role="img" aria-label="8.3 percent true positives"><div class="wet-part" id="goodPred" style="width:8.33%"></div><div class="false-part" id="badPred" style="width:91.67%"></div></div>
+      <div class="bar-key"><span><i class="dot wet-part"></i><strong id="imbTP">90</strong> true positives</span><span><i class="dot false-part"></i><strong id="imbFP">990</strong> false positives</span></div>
+      <div class="imb-metrics" aria-live="polite">
+        <div><span>Recall (TPR)</span><strong>90%</strong></div><div><span>False positive rate</span><strong>10%</strong></div><div class="highlight-precision"><span>Precision</span><strong id="imbPrecision">8.3%</strong></div>
+      </div>
+      <p class="baseline-note"><strong id="allNegAccuracy">99%</strong> overall accuracy is possible by predicting every pixel as non-wetland — while detecting none of the wetlands.</p>
+    </div>
+    <div class="imbalance-comparison">
+      <h3>Same classifier, different class balance</h3><p class="question">Assume the model outputs only two score levels (high and low). This gives a simple, fully specified ranking from which both ROC-AUC and AP can be calculated.</p>
+      <div class="imb-score-grid" aria-live="polite">
+        <div class="imb-score"><span>ROC-AUC</span><strong id="imbAUC">0.900</strong><small>Unchanged as prevalence varies</small></div>
+        <div class="imb-score ap-score"><span>Average precision</span><strong id="imbAP">0.076</strong><small>Changes with prevalence</small></div>
+      </div>
+      <div class="imb-table-wrap">
+      <table class="compare imb-table"><thead><tr><th scope="col">Metric</th><th scope="col">Current prevalence</th><th scope="col">Balanced (50%)</th></tr></thead><tbody>
+      <tr><td>Recall</td><td>90%</td><td>90%</td></tr>
+      <tr><td>False-positive rate</td><td>10%</td><td>10%</td></tr>
+      <tr><td>Precision</td><td id="imbTablePrecision">8.3%</td><td>90%</td></tr>
+      <tr><td>ROC-AUC</td><td>0.900</td><td>0.900</td></tr>
+      <tr><td>AP</td><td id="imbTableAP">0.076</td><td>0.860</td></tr>
+      <tr><td>AP reference baseline</td><td id="imbBase">0.010</td><td>0.500</td></tr>
+      <tr><td>AP lift</td><td id="imbLift">7.60×</td><td>1.72×</td></tr>
+      </tbody></table></div>
+      <div class="imb-formula"><strong>Calculation for the two-score example</strong><p id="imbCalc">AP = 0.90 × 0.0833 + 0.10 × 0.0100 = 0.0760</p></div>
+    </div>
+  </div>
+  <div class="imb-conclusion"><strong>Takeaway:</strong> ROC-AUC describes discrimination, but does not directly reflect the number of false alarms among predicted wetlands. AP emphasizes precision across recall levels and reveals the effect of rarity. Report both, and compare AP with its prevalence baseline. AP lift is useful context, not a complete correction for prevalence.</div>
+</section>
+<p class="note"><strong>Interpretation:</strong> Precision measures correctness; recall measures completeness. AP rewards placing reference wetland pixels high in the ranking. All examples are illustrative rather than observed study results. Reference labels are not necessarily independent ground truth.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const scores=[.98,.92,.85,.78,.65,.50,.42,.30,.20,.10],original=[1,1,0,1,0,0,1,0,0,0];let labels=[...original];
+const ratio=(n,d)=>d?n/d:null;
+const percent=x=>x===null?"Undefined":(x*100).toLocaleString("en-US",{maximumFractionDigits:1})+"%";
+const fmt=n=>n.toLocaleString("en-US");
+function count(id){const v=Number($(id).value);return Number.isFinite(v)?Math.min(10000000,Math.max(0,Math.floor(v))):0}
+function matrix(){
+ const tp=count("tp"),fn=count("fn"),fp=count("fp"),tn=count("tn"),p=ratio(tp,tp+fp),r=ratio(tp,tp+fn);
+ for(const [id,n] of Object.entries({actualP:tp+fn,actualN:fp+tn,predP:tp+fp,predN:fn+tn,total:tp+fn+fp+tn}))$(id).textContent=fmt(n);
+ $("prec").textContent=percent(p);$("rec").textContent=percent(r);
+ $("pcalc").textContent=fmt(tp)+" / ("+fmt(tp)+" + "+fmt(fp)+") = "+percent(p);
+ $("rcalc").textContent=fmt(tp)+" / ("+fmt(tp)+" + "+fmt(fn)+") = "+percent(r);
+ $("comm").textContent=percent(p===null?null:1-p);$("omi").textContent=percent(r===null?null:1-r);
+}
+["tp","fn","fp","tn"].forEach(id=>{$(id).addEventListener("input",matrix);$(id).addEventListener("change", ()=>{$(id).value=count(id);matrix()})});
+$("resetMatrix").addEventListener("click",()=>{Object.entries({tp:60,fn:40,fp:20,tn:180}).forEach(([id,v])=>$(id).value=v);matrix()});
+function ranks(){
+ const container=$("rank");container.replaceChildren();
+ scores.forEach((score,i)=>{const b=document.createElement("button");b.type="button";b.className="tile";b.innerHTML='<span class="rank-no">'+(i+1)+'</span><b></b><small>'+score.toFixed(2)+'</small>';b.addEventListener("click",()=>{labels[i]=1-labels[i];update()});container.append(b)});
+}
+function computeAP(arr){let positives=arr.reduce((a,b)=>a+b,0),tp=0,values=[],points=[{r:0,p:1}];arr.forEach((label,i)=>{tp+=label;const p=tp/(i+1),r=positives?tp/positives:0;points.push({p,r});if(label)values.push(p)});return {positives,values,points,ap:positives?values.reduce((a,b)=>a+b,0)/positives:null}}
+function draw(result,p,r){
+ const left=45,right=307,top=12,bottom=204,x=v=>left+(right-left)*v,y=v=>bottom-(bottom-top)*v;
+ let s='<rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'" fill="#f8fbfd" stroke="#b9c9d5"/>';
+ for(let i=0;i<=4;i++){const v=i/4;s+='<path d="M '+x(v)+' '+top+' V '+bottom+' M '+left+' '+y(v)+' H '+right+'" stroke="#d8e2e8" stroke-width="1"/><text x="'+x(v)+'" y="220" font-size="11" text-anchor="middle" fill="#52645d">'+v.toFixed(2)+'</text><text x="39" y="'+(y(v)+4)+'" font-size="11" text-anchor="end" fill="#52645d">'+v.toFixed(2)+'</text>'}
+ const base=result.positives/labels.length;
+ if(result.ap!==null){let line='M '+x(0)+' '+y(1);let area='M '+x(0)+' '+y(0)+' L '+x(0)+' '+y(1);for(let i=1;i<result.points.length;i++){const a=result.points[i-1],b=result.points[i];line+=' V '+y(b.p)+' H '+x(b.r);area+=' V '+y(b.p)+' H '+x(b.r)}area+=' V '+bottom+' Z';s+='<path d="'+area+'" fill="#dcebf9"/><path d="'+line+'" stroke="#2769b5" stroke-width="2" fill="none"/>';for(const a of result.points.slice(1))s+='<circle cx="'+x(a.r)+'" cy="'+y(a.p)+'" r="3" fill="#2769b5"/>'}
+ s+='<path d="M '+left+' '+y(base)+' H '+right+'" stroke="#6d8776" stroke-dasharray="5 4" stroke-width="1.5"/>';
+ if(p!==null&&r!==null)s+='<circle cx="'+x(r)+'" cy="'+y(p)+'" r="6" stroke="#fff" stroke-width="2" fill="#10365c"/>';
+ s+='<text x="176" y="240" font-size="13" text-anchor="middle" fill="#14251e">Recall</text><text x="12" y="110" transform="rotate(-90 12 110)" font-size="13" text-anchor="middle" fill="#14251e">Precision</text>';
+ $("prChart").innerHTML=s;$("prChart").setAttribute("aria-label","Precision recall curve; AP "+(result.ap===null?"undefined":result.ap.toFixed(4))+", current precision "+percent(p)+", recall "+percent(r));
+}
+function update(){
+ const t=Number($("threshold").value),res=computeAP(labels);let selected=0,tp=0;
+ Array.from($("rank").children).forEach((b,i)=>{const wet=labels[i]===1,on=scores[i]+1e-10>=t;b.classList.toggle("non",!wet);b.classList.toggle("selected",on);b.querySelector("b").textContent=wet?"W":"N";b.setAttribute("aria-label","Rank "+(i+1)+", score "+scores[i].toFixed(2)+", "+(wet?"wetland":"non-wetland")+", "+(on?"predicted wetland":"predicted non-wetland")+". Click to change reference class.");if(on){selected++;tp+=labels[i]}});
+ const p=ratio(tp,selected),r=ratio(tp,res.positives);
+ $("tvalue").textContent=t.toFixed(2);$("rp").textContent=percent(p);$("rr").textContent=percent(r);$("apvalue").textContent=res.ap===null?"N/A":res.ap.toFixed(4);$("base").textContent=(res.positives/labels.length).toFixed(2);
+ $("apcalc").textContent=res.ap===null?"AP is undefined when no reference wetlands are present.": "( "+res.values.map(v=>v.toFixed(4)).join(" + ")+" ) / "+res.positives+" = "+res.ap.toFixed(4);
+ draw(res,p,r);
+}
+$("threshold").addEventListener("input",update);$("resetRank").addEventListener("click",()=>{labels=[...original];$("threshold").value=.5;update()});ranks();matrix();update();
+
+function imbalanceMetrics(prevalence){
+ const total=10000,wet=Math.round(total*prevalence),non=total-wet,tp=Math.round(wet*.9),fp=Math.round(non*.1),fn=wet-tp,tn=non-fp;
+ const p=tp/(tp+fp),r=tp/wet,fpr=fp/non,base=wet/total;
+ const auc=(1+r-fpr)/2,ap=r*p+(1-r)*base;
+ return {total,wet,non,tp,fp,fn,tn,p,r,fpr,base,auc,ap,lift:ap/base};
+}
+function updateImbalance(){
+ const prevalence=Number($("prevalence").value)/100,m=imbalanceMetrics(prevalence);
+ const strings={prevalenceValue:(m.base*100).toFixed(1)+"%",refTotal:fmt(m.total)+" total",nWet:fmt(m.wet),nNon:fmt(m.non),predTotal:fmt(m.tp+m.fp)+" total",imbTP:fmt(m.tp),imbFP:fmt(m.fp),imbPrecision:percent(m.p),allNegAccuracy:percent(1-m.base),imbAUC:m.auc.toFixed(3),imbAP:m.ap.toFixed(3),imbTablePrecision:percent(m.p),imbTableAP:m.ap.toFixed(3),imbBase:m.base.toFixed(3),imbLift:m.lift.toFixed(2)+"×",imbCalc:"AP = "+m.r.toFixed(2)+" × "+m.p.toFixed(4)+" + "+(1-m.r).toFixed(2)+" × "+m.base.toFixed(4)+" = "+m.ap.toFixed(4)};
+ for(const [id,value] of Object.entries(strings))$(id).textContent=value;
+ $("refWet").style.width=100*m.base+"%";$("refNon").style.width=100*(1-m.base)+"%";$("goodPred").style.width=100*m.p+"%";$("badPred").style.width=100*(1-m.p)+"%";
+ $("refBar").setAttribute("aria-label",percent(m.base)+" reference wetlands, "+percent(1-m.base)+" non-wetlands");$("predictBar").setAttribute("aria-label",percent(m.p)+" true positives, "+percent(1-m.p)+" false positives");
+ document.querySelectorAll("[data-prev]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.prev)===Number($("prevalence").value)?"true":"false"));
+}
+$("prevalence").addEventListener("input",updateImbalance);
+document.querySelectorAll("[data-prev]").forEach(b=>b.addEventListener("click",()=>{$("prevalence").value=b.dataset.prev;updateImbalance()}));
+updateImbalance();
+</script>
+</body></html>
